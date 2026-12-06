@@ -17,6 +17,8 @@ LINE = (
 
 def main():
     text = LINE.strip()
+    if "\n" in text or "\r" in text:
+        raise SystemExit("entry must be a single line")
     if not 1 <= len(text) <= 280:
         raise SystemExit(f"entry must be 1-280 chars, got {len(text)}")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
